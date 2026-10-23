@@ -86,7 +86,7 @@ def style_base_layout():
                 }
 
                 button:hover {
-                TRANSFORM: scale(1.05);
+                transform: scale(1.05) !important;
                 }
 
                 button[kind="primary"]:hover {
@@ -99,6 +99,18 @@ def style_base_layout():
 
                 button[kind="tertiary"]:hover {
                     background: #1A1A1A !important;
+                }
+
+                div[data-testid="stCameraInput"] button {
+                background-color: #5865F2 !important;
+                color: white !important;
+                width: 100% !important;
+                border-radius: 0rem !important;
+                }
+
+                div[data-testid="stCameraInput"] button:hover {
+                    background-color: #4D5AE0 !important;
+                    color: white !important;
                 }
 
         </style>

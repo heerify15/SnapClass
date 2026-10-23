@@ -46,7 +46,7 @@ def teacher_screen_login():
             st.rerun()
 
     st.markdown("""
-                <h2 style="color: black; text-align: "center";">Login using password</h2>
+                <h2 style="color: black; text-align: center;">Login using password</h2>
             """, unsafe_allow_html=True)
     
     st.space()
@@ -101,7 +101,7 @@ def teacher_screen_register():
             st.rerun()
 
     st.markdown("""
-                <h2 style="color: black; text-align: "center";">Register your teacher profile</h2>
+                <h2 style="color: black; text-align: center;">Register your teacher profile</h2>
             """, unsafe_allow_html=True)
     
     st.space()
