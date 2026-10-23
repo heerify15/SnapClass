@@ -19,5 +19,9 @@ segno
 # Image pre-processing
 pillow
 
+# Voice Recognition
+librosa
+resemblyzer
+
 # Frontend
 streamlit
