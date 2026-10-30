@@ -62,7 +62,7 @@ def teacher_screen_login():
             success, msg = login_teacher(teacher_username, teacher_pass)
             if success:
                 st.toast(msg, icon="👋")
-                time.sleep(2)
+                time.sleep(1)
                 st.rerun()
             else:
                 st.error(msg)

@@ -15,7 +15,7 @@ def load_dlib_models(): # Load only once, as the models are heavy
     )
 
     facerec = dlib.face_recognition_model_v1(
-        face_recognition_models.pose_predictor_model_location()
+        face_recognition_models.face_recognition_model_location()
     )
 
     return detector, sp, facerec
@@ -65,7 +65,7 @@ def train_classifier():
     model_data = get_trained_model()
     return bool(model_data)
 
-def predict_attedance(class_image_np):
+def predict_attendance(class_image_np):
     encodings = get_face_embeddings(class_image_np) # To get face embeddings from the uploaded group photo
     
     detected_student = {}
