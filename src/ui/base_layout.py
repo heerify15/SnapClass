@@ -59,7 +59,7 @@ def style_base_layout():
                 }
 
                 button[kind="primary"] {
-                    background: #5865F2 !important;
+                    background-color: #5865F2 !important;
                     border-radius: 105rem !important;
                     color: white !important;
                     padding: 10px 20px !important;
@@ -68,7 +68,7 @@ def style_base_layout():
                 }
 
                 button[kind="secondary"] {
-                    background: #EB459E !important;
+                    background-color: #EB459E !important;
                     border-radius: 105rem !important;
                     color: white !important;
                     padding: 10px 20px !important;
@@ -77,7 +77,7 @@ def style_base_layout():
                 }
 
                 button[kind="tertiary"] {
-                    background: black !important;
+                    background-color: black !important;
                     border-radius: 105rem !important;
                     color: white !important;
                     padding: 10px 20px !important;
@@ -90,15 +90,15 @@ def style_base_layout():
                 }
 
                 button[kind="primary"]:hover {
-                    background: #4D5AE0 !important;
+                    background-color: #4D5AE0 !important;
                 }
 
                 button[kind="secondary"]:hover {
-                    background: #E83D97 !important;
+                    background-color: #E83D97 !important;
                 }
 
                 button[kind="tertiary"]:hover {
-                    background: #1A1A1A !important;
+                    background-color: #1A1A1A !important;
                 }
 
                 div[data-testid="stCameraInput"] button {

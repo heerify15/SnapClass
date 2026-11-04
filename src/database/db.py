@@ -41,3 +41,24 @@ def create_student(name, face_embedding=None, voice_embedding=None):
     data = {"name": name, "face_embedding": face_embedding, "voice_embedding": voice_embedding}
     response = supabase.table("students").insert(data).execute()
     return response.data
+
+def create_subject(sub_code, sub_name, section, teacher_id):
+    data = {"subject_code": sub_code, "name": sub_name, "section": section, "teacher_id": teacher_id}
+    response = supabase.table("subjects").insert(data).execute()
+    return response.data
+
+def get_teacher_subjects(teacher_id):
+    response = supabase.table("subjects").select(
+        "*, subject_students(count), attendance_logs(time_stamp)"
+    ).eq("teacher_id", teacher_id).execute()
+    subjects = response.data
+
+    for sub in subjects:
+        sub["total_students"] = sub.get("subject_students", [{}])[0].get("count", 0) if sub.get("subject_students") else 0
+        attendance = sub.get("attendance_logs", [])
+        unique_sessions = len(set(log["time_stamp"] for log in attendance))
+        sub["total_classes"] = unique_sessions
+
+        sub.pop("subject_students", None)
+        sub.pop("Attendance_logs", None)
+    return subjects

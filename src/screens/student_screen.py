@@ -62,7 +62,7 @@ def student_screen():
                         st.session_state["is_logged_in"] = True
                         st.session_state["user_role"] = "student"
                         st.session_state["student_data"] = student
-                        st.toast(f"Welcome back! {student["name"]} !")
+                        st.toast(f"Welcome back {student["name"]} !")
                         time.sleep(1)
                         st.rerun()
                 else:
