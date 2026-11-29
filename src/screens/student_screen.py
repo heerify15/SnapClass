@@ -51,7 +51,7 @@ def student_dashboard():
             status_map[sid] = {"total": 0, "attended": 0}
         status_map[sid]["total"]+=1
 
-        if logs.get("is_present"):
+        if log.get("is_present"):
             status_map[sid]["attended"]+=1
     
     cols = st.columns(2)
