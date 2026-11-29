@@ -1,3 +1,6 @@
+# Frontend
+streamlit
+
 # Utilities
 numpy
 pandas
@@ -22,6 +25,3 @@ pillow
 # Voice Recognition
 librosa
 resemblyzer
-
-# Frontend
-streamlit
