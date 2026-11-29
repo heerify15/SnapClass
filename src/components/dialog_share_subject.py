@@ -4,7 +4,7 @@ import io
 
 @st.dialog("Share Class link")
 def share_subject_dialog(sub_name, sub_code):
-    app_domain = "snapclass-main.streamlit.app"
+    app_domain = "snapclass-ai-powered-smart-attendance-system.streamlit.app"
     join_url = f"{app_domain}?join-code={sub_code}"
 
     st.header("Scan to Join")
