@@ -167,7 +167,7 @@ def teacher_tab_take_attendance():
                         attendance_to_log.append({
                             "student_id": student["student_id"],
                             "subject_id": selected_subject_id,
-                            "timestamp": current_timestamp,
+                            "time_stamp": current_timestamp,
                             "is_present": bool(is_present)
                         })
                     
