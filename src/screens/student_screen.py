@@ -84,6 +84,9 @@ def student_screen():
     style_background_dashboard()
     style_base_layout()
 
+    if "show_registration" not in st.session_state:
+        st.session_state["show_registration"] = False
+
     if "student_data" in st.session_state:
         student_dashboard()
         return
@@ -103,8 +106,6 @@ def student_screen():
     
     st.space()
     st.space()
-
-    show_registration = False
     
     photo_source = st.camera_input("Position your face in the center")
 
@@ -134,8 +135,8 @@ def student_screen():
                         st.rerun()
                 else:
                     st.info("Face not recognised! You might be a new student.")
-                    show_registration = True
-    if show_registration:
+                    st.session_state["show_registration"] = True
+    if st.session_state["show_registration"]:
         with st.container(border=True):
             st.header("Register new profile")
             new_name = st.text_input("Enter your name", placeholder="Eg: Daniel Scott")
@@ -167,7 +168,7 @@ def student_screen():
 
                             if response_data:
                                 train_classifier()
-
+                                st.session_state["show_registration"] = False
                                 st.session_state["is_logged_in"] = True
                                 st.session_state["user_role"] = "student"
                                 st.session_state["student_data"] = response_data[0]
