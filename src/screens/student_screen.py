@@ -74,9 +74,9 @@ def student_dashboard():
                 stats = [
                     ("🗓️", "Total", status["total"]),
                     ("✅", "Attended", status["attended"])
-                ]
+                ],
+                footer_callback = unenroll_btn
             ),
-            footer_callback = unenroll_btn()
 
     footer_dashboard()
 
