@@ -16,7 +16,7 @@
   &nbsp; • &nbsp;
   📂 <a href="https://github.com/heerify15/SnapClass"><b>GitHub Repository</b></a>
   &nbsp; • &nbsp;
-  🖥️ <a href="https://snap-class-landing-page-jet-three.vercel.app/"><b>Project Website</b></a>
+  🖥️ <a href="https://snap-class-landing-page-jet-three.vercel.app/"><b>Landing Page Website</b></a>
 </p>
 
 ---
