@@ -76,7 +76,7 @@ def student_dashboard():
                     ("✅", "Attended", status["attended"])
                 ],
                 footer_callback = unenroll_btn
-            ),
+            )
 
     footer_dashboard()
 
