@@ -23,16 +23,26 @@ def load_dlib_models():
 
 
 def get_face_embeddings(image_np):
+
     detector, sp, facerec = load_dlib_models()
 
+    # Ensure RGB, uint8 and contiguous memory.
+    image_np = np.ascontiguousarray(
+        image_np.astype(np.uint8)
+    )
+
     faces = detector(image_np, 1)
+
     encodings = []
 
     for face in faces:
+
         shape = sp(image_np, face)
 
         face_descriptor = facerec.compute_face_descriptor(
-            image_np, shape, 1
+            image_np,
+            shape,
+            1
         )
 
         encodings.append(np.array(face_descriptor))
@@ -75,6 +85,7 @@ def train_classifier():
     return model_data is not None
 
 
+
 def predict_attendance(class_image_np):
 
     encodings = get_face_embeddings(class_image_np)
@@ -90,25 +101,51 @@ def predict_attendance(class_image_np):
         return detected_student, [], len(encodings)
 
     X_train = model_data["X"]
-    y_train = model_data["y"]
+    y_train = np.array(model_data["y"])
 
-    all_students = list(dict.fromkeys(y_train))
+    all_students = list(dict.fromkeys(y_train.tolist()))
 
-    # Tune this threshold using your own validation images.
-    resemblance_threshold = 0.6
+    # Initial values: validate using actual classroom images.
+    resemblance_threshold = 0.48
+    ambiguity_margin = 0.05
 
     for encoding in encodings:
 
-        # Calculate distance against every registered embedding.
+        # Calculate distances against all registered embeddings.
         distances = np.linalg.norm(X_train - encoding, axis=1)
 
-        # Find the closest registered face.
-        best_match_index = np.argmin(distances)
+        # Calculate one score for each student.
+        student_scores = {}
 
-        best_match_score = distances[best_match_index]
+        for student_id in all_students:
 
-        if best_match_score <= resemblance_threshold:
-            student_id = y_train[best_match_index]
-            detected_student[student_id] = True
+            student_distances = distances[y_train == student_id]
+
+            # Average the closest 3 embeddings.
+            closest_distances = np.sort(student_distances)[:3]
+
+            student_scores[student_id] = np.mean(closest_distances)
+
+        # Sort students by their identity-level scores.
+        ranked_students = sorted(
+            student_scores.items(),
+            key=lambda item: item[1]
+        )
+
+        best_student, best_score = ranked_students[0]
+
+        # Reject faces that don't sufficiently match.
+        if best_score > resemblance_threshold:
+            continue
+
+        # Reject ambiguous matches.
+        if len(ranked_students) > 1:
+
+            second_best_score = ranked_students[1][1]
+
+            if second_best_score - best_score < ambiguity_margin:
+                continue
+
+        detected_student[best_student] = True
 
     return detected_student, all_students, len(encodings)
