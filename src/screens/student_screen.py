@@ -42,43 +42,57 @@ def student_dashboard():
         subjects = get_student_subjects(student_id)
         logs = get_student_attendance(student_id)
     
+    
     status_map = {}
 
+    # Calculate attendance statistics
     for log in logs:
         sid = log["subject_id"]
 
         if sid not in status_map:
             status_map[sid] = {"total": 0, "attended": 0}
-        status_map[sid]["total"]+=1
+
+        status_map[sid]["total"] += 1
 
         if log.get("is_present"):
-            status_map[sid]["attended"]+=1
-    
+            status_map[sid]["attended"] += 1
+
+    # Display enrolled subjects
     cols = st.columns(2)
+
     for i, sub_node in enumerate(subjects):
         sub = sub_node["subjects"]
         sid = sub["subject_id"]
 
         status = status_map.get(sid, {"total": 0, "attended": 0})
-        def unenroll_btn():
-            if st.button("Unenroll from this course", icon=":material/delete_forever:", type="tertiary", width="stretch"):
-               unenroll_student_from_subject(student_id, sid)
-               st.toast(f"Successfully unenrolled from {sub['name']}!")
-               st.rerun()
+
+        def unenroll_btn(button_key, subject_id=sid, subject_name=sub["name"]):
+            if st.button(
+                "Unenroll from this course",
+                icon=":material/delete_forever:",
+                type="tertiary",
+                width="stretch",
+                key=button_key
+            ):
+                unenroll_student_from_subject(student_id, subject_id)
+                st.toast(f"Successfully unenrolled from {subject_name}!")
+                st.rerun()
 
         with cols[i % 2]:
             subject_card(
-                name = sub["name"],
-                code = sub["subject_code"],
-                section = sub["section"],
-                stats = [
+                name=sub["name"],
+                code=sub["subject_code"],
+                section=sub["section"],
+                stats=[
                     ("🗓️", "Total", status["total"]),
                     ("✅", "Attended", status["attended"])
                 ],
-                footer_callback = unenroll_btn
+                footer_callback=unenroll_btn,
+                key=f"unenroll_{sid}"
             )
 
     footer_dashboard()
+
 
 def student_screen():
     style_background_dashboard()
