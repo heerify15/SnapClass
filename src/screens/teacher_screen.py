@@ -201,7 +201,7 @@ def teacher_tab_manage_subjects():
                 ("🕰️", "Classes", sub["total_classes"])
             ]
         
-            def share_btn():
+            def share_btn(key):
                 if st.button(f"Share Code: {sub['name']}", key=f"share_{sub['subject_code']}", icon=":material/share:"):
                     share_subject_dialog(sub["name"], sub["subject_code"])
                 st.space()
